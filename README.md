@@ -135,8 +135,10 @@ something to install on a shared or otherwise untrusted account.
 - `bitbuddy_forwarder.py` — the daemon.
 - `bitbuddy-forwarder.service` — systemd `--user` unit, autostarts at login.
 - `install.sh` — installs both on Fedora or Arch-based machines.
+- `toggle.sh` — toggles the installation or disables and removes the daemon.
 - `INSTALL.md` — step-by-step install / troubleshooting.
 - `PLAN.md` — the original design doc this was built from.
 
 See `INSTALL.md` to set this up on Fedora or an Arch-based machine such as
-CachyOS.
+CachyOS. Run `./toggle.sh` to toggle the installation, or
+`./toggle.sh disable` to disable and remove the installed daemon.
