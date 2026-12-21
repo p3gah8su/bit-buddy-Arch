@@ -15,9 +15,10 @@
 > silently at every login with no visible sign anything changed.
 >
 > Only install this if you're willing to read `bitbuddy_forwarder.py` and
-> `install.sh` yourself first (both are short and plain Python/bash, no
-> obfuscation, no network calls), or you trust whoever's telling you to run
-> it as much as you'd trust them with your keyboard. Don't `curl | bash`
+> `install.sh` yourself first (both are short and plain Python/bash, with no
+> obfuscation; the daemon makes no network calls, while the installer uses
+> your distribution's package manager), or you trust whoever's telling you
+> to run it as much as you'd trust them with your keyboard. Don't `curl | bash`
 > this from a link someone dropped in chat without checking it's actually
 > pointing at this repo.
 
@@ -133,8 +134,9 @@ something to install on a shared or otherwise untrusted account.
 
 - `bitbuddy_forwarder.py` — the daemon.
 - `bitbuddy-forwarder.service` — systemd `--user` unit, autostarts at login.
-- `install.sh` — installs both on a Fedora machine.
+- `install.sh` — installs both on Fedora or Arch-based machines.
 - `INSTALL.md` — step-by-step install / troubleshooting.
 - `PLAN.md` — the original design doc this was built from.
 
-See `INSTALL.md` to set this up on a (Fedora) machine.
+See `INSTALL.md` to set this up on Fedora or an Arch-based machine such as
+CachyOS.

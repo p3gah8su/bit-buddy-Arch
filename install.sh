@@ -17,14 +17,23 @@ case "$reply" in
     *) echo "Aborted."; exit 1 ;;
 esac
 
-echo "== Installing packages (needs sudo password) =="
-sudo dnf install -y python3-evdev python3-xlib
+TARGET_USER="$(id -un)"
 
-echo "== Adding $USER to the 'input' group =="
-if groups "$USER" | tr ' ' '\n' | grep -qx input; then
+echo "== Installing packages (needs sudo password) =="
+if command -v pacman >/dev/null 2>&1; then
+    sudo pacman -S --needed python-evdev python-xlib
+elif command -v dnf >/dev/null 2>&1; then
+    sudo dnf install -y python3-evdev python3-xlib
+else
+    echo "Unsupported package manager; install python-evdev and python-xlib manually." >&2
+    exit 1
+fi
+
+echo "== Adding $TARGET_USER to the 'input' group =="
+if groups "$TARGET_USER" | tr ' ' '\n' | grep -qx input; then
     echo "Already in the input group."
 else
-    sudo usermod -aG input "$USER"
+    sudo usermod -aG input "$TARGET_USER"
     echo "Added. This only takes effect after you log out and back in."
 fi
 

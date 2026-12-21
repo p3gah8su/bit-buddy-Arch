@@ -1,22 +1,25 @@
-# Install (Fedora)
+# Install (Fedora / Arch-based)
 
-Requires: Fedora with KDE Plasma (or any desktop where the systemd
-`--user` session inherits `DISPLAY` at login — most modern desktops do
-this; if the service fails to find `DISPLAY`, see Troubleshooting below).
-Should work on other X11/XWayland desktops too, but this was only tested
-on Fedora KDE.
+Requires: Fedora or an Arch-based distribution such as CachyOS with KDE
+Plasma (or any desktop where the systemd `--user` session inherits
+`DISPLAY` at login — most modern desktops do this; if the service fails
+to find `DISPLAY`, see Troubleshooting below). The installer supports
+`dnf` on Fedora and `pacman` on Arch-based systems. Should work on other
+X11/XWayland desktops too, but this was only tested on Fedora KDE; Arch
+support has not been runtime-tested.
 
 ## 1. Run the installer
 
 ```bash
 git clone <this-repo-url>
-cd bitbuddy-input-forwarder
+cd bit-buddy-Arch
 ./install.sh
 ```
 
 This will:
-- Ask for your sudo password to install `python3-evdev` and `python3-xlib`
-  (Fedora packages — no compiling needed).
+- Ask for your sudo password to install `python-evdev` and `python-xlib`
+  on Arch-based systems, or `python3-evdev` and `python3-xlib` on Fedora
+  (no compiling needed).
 - Add you to the `input` group, so the daemon can read `/dev/input/eventX`
   as your normal user (no root at runtime).
 - Copy the daemon to `~/.local/share/bitbuddy-forwarder/`.
