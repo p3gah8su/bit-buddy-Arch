@@ -25,6 +25,10 @@ This will:
 - Copy the daemon to `~/.local/share/bitbuddy-forwarder/`.
 - Install and enable the systemd `--user` service.
 
+To toggle the installation instead, run `./toggle.sh`. Use
+`./toggle.sh enable` to install explicitly or `./toggle.sh disable` to
+disable and remove the installed daemon.
+
 **`sudo` needs a real terminal.** If you're running this through an agent
 or non-interactive shell and it fails with "a terminal is required to read
 the password," run `install.sh` in a normal terminal window instead.
@@ -117,14 +121,19 @@ quirks") — something invisible under the same WM_CLASS is probably
 winning on size. Only windows with `map_state == IsViewable` should be
 considered.
 
-## Uninstall
+## Disable
 
 ```bash
-systemctl --user disable --now bitbuddy-forwarder.service
-rm ~/.config/systemd/user/bitbuddy-forwarder.service
-rm -rf ~/.local/share/bitbuddy-forwarder
-rm -f ~/.local/share/bitbuddy-forwarder.log
-systemctl --user daemon-reload
+./toggle.sh disable
 ```
-Removing yourself from the `input` group is optional and not
-Bit-Buddy-specific — leave it unless something else needs it gone.
+This stops and disables the user service and removes the installed daemon,
+service unit, and log. OS packages and input group membership are left
+unchanged because the packages may be used by other software.
+
+To also remove yourself from the `input` group:
+
+```bash
+sudo gpasswd -d "$USER" input
+```
+
+Log out and back in afterward for the change to take effect.
